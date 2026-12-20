@@ -35,14 +35,19 @@ your gaze; you click with the trackpad as usual.
   that, Kestrel starts quietly in the menu bar. It shows the camera mirrored,
   like a mirror, with your face box in white, eye outlines in green and pupils
   in red.
-- Under the picture: frames per second, head angle (yaw, pitch, roll) and,
+- Pupils come from an iris model that looks at each eye up close, which
+  places them much more precisely than Apple's face tracking alone. Apple's
+  face tracking still finds the face and eye corners.
+- Under the picture: frames per second, where the pupils came from (the iris
+  model, or Apple Vision if the model couldn't load), head angle (yaw, pitch, roll) and,
   for each eye, where the pupil sits relative to the middle of the eye
   corners (in eye widths, across and up) and how open the eye is.
 - The camera runs only while Follow Gaze, the debug window, calibration or the
   gaze dot is on.
 
-Accuracy is limited for now: Apple's face tracking places pupils roughly, and
-moving your head after calibrating shifts the estimate. Later steps address both.
+Moving your head after calibrating still shifts the estimate; a later step
+addresses that. After updating Kestrel from a version without the iris model,
+calibrate again: older calibrations are dropped.
 
 ## Build and run
 
@@ -62,9 +67,10 @@ Needs macOS 15 or later, Xcode 16 or later, and [XcodeGen](https://github.com/yo
 1. Debug view (done).
 2. Calibration and gaze dot (done).
 3. The cursor follows your gaze continuously, held still while you focus (done).
-4. A more precise pupil model.
+4. A more precise pupil model (done).
 5. Pause hotkey, multiple screens, and calibration that improves as you click.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The bundled iris model is Google's MediaPipe Iris,
+under the Apache License 2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

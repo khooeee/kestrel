@@ -94,7 +94,7 @@ final class CalibrationController {
             view.instructions = nil
         case .save:
             guard let result else { return }
-            finish(with: SavedCalibration(model: result.model, displayID: geometry.displayID, cameraID: cameraID(), date: Date()))
+            finish(with: SavedCalibration(version: SavedCalibration.currentVersion, model: result.model, displayID: geometry.displayID, cameraID: cameraID(), date: Date()))
         }
     }
 
