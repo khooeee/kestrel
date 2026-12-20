@@ -14,6 +14,7 @@ struct TrackingFrame: @unchecked Sendable {
     let features: GazeFeatures?
     /// Capture time in seconds.
     let time: TimeInterval
+    var failure: String? = nil
 
     var imageSize: CGSize {
         CGSize(width: CVPixelBufferGetWidth(pixelBuffer), height: CVPixelBufferGetHeight(pixelBuffer))

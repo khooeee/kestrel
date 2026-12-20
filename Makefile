@@ -1,4 +1,10 @@
-.PHONY: xcodegen check run
+.PHONY: xcodegen check run install-models install-eth install-mpii
+
+install-models:
+	uv run tools/face-models/install.py
+
+install-eth install-mpii:
+	uv run tools/face-models/install.py --model $(@:install-%=%)
 
 xcodegen:
 	xcodegen generate

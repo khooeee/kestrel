@@ -23,3 +23,16 @@ identifies the [Apache License, Version 2.0](LICENSES/Apache-2.0.txt).
 Kestrel converted the FP32 OpenVINO network to Core ML and combined its
 final singleton dimension removals into one reshape. The original inputs
 and gaze vector are preserved. See `tools/intel-model` for verification.
+
+## Optional ptgaze models
+
+The local converter and face normalization follow the
+[ptgaze reference implementation](https://github.com/hysts/pytorch_mpiigaze_demo/tree/7993db777ac0fae4f976213bfc4b1b8741ba164d).
+Copyright (c) 2017 hysts, [MIT license](tools/face-models/LICENSE.txt).
+
+Kestrel ships the installer. The independently trained
+[ETH-XGaze](https://huggingface.co/hysts/ptgaze-eth-xgaze-resnet18) and
+[MPIIFaceGaze](https://huggingface.co/hysts/ptgaze-mpiifacegaze-resnet-simple)
+weights are optional downloads from the author. The model cards describe
+the author's MIT grant and the separate restrictions on the training data.
+The installer includes the author's license with each local conversion.
