@@ -51,6 +51,8 @@ targets:
     settings:
       base:
         ENABLE_HARDENED_RUNTIME: YES
+        # The app loads the iris model by hand, so skip Xcode's generated model class.
+        COREML_CODEGEN_LANGUAGE: None
 
 schemes:
   Kestrel:
