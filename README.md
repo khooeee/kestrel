@@ -35,7 +35,8 @@ your gaze; you click with the trackpad as usual.
   that, Kestrel starts quietly in the menu bar. It shows the camera mirrored,
   like a mirror, with your face box in white, eye outlines in green and pupils
   in red.
-- **Model** switches between **Apple Vision** (the default), **MediaPipe Iris** and **Intel**.
+- **Model** switches between **Apple Vision** (the default), **MediaPipe Iris**, **Intel**
+  and the optional **ETH-XGaze** and **MPIIFaceGaze** models.
   Each remembers its own calibration and average check-dot error. Lower is better.
   Pick an uncalibrated model to start calibration. Follow Gaze stays off until
   you turn it back on. An existing Iris calibration is kept. Recalibrate to add
@@ -49,8 +50,34 @@ your gaze; you click with the trackpad as usual.
 - The camera runs only while Follow Gaze, the debug window, calibration or the
   gaze dot is on.
 
-Moving your head after calibrating still shifts the estimate; a later step
-addresses that. Compare scores using the same camera, screen and seating position.
+Compare scores using the same camera, screen and seating position. Moving your
+head or changing cameras may still shift the estimate.
+
+## Optional face models
+
+On an Apple silicon Mac with Xcode and [uv](https://docs.astral.sh/uv/)
+(`brew install uv`), choose **Model** → **ETH-XGaze** or **MPIIFaceGaze**,
+review the model terms, then choose **Install**. Choose the model again
+when it is ready to calibrate. The current model stays active during installation.
+
+These two independently trained [ptgaze](https://github.com/hysts/pytorch_mpiigaze_demo)
+models estimate gaze from a normalized face image. Kestrel uses Vision's eye,
+nose and mouth landmarks to center and level the face. It estimates the camera
+focal length and distance from image width and eye spacing, so scores may vary
+between cameras. Neither model requires a download during tracking.
+
+To install from Terminal, run `make install-eth`, `make install-mpii` or
+`make install-models` for both. The first run downloads Python tools and the
+requested weights. The installer checks each file against its published SHA-256,
+converts it to Core ML and compares predictions with PyTorch before replacing
+any previous installation. It stores compiled models in
+`~/Library/Application Support/Kestrel/Models`. To remove a model, quit Kestrel
+and delete its `.mlmodelc` folder there.
+
+Keep these downloads for personal testing. Review the training data restrictions
+in the [ETH-XGaze](https://huggingface.co/hysts/ptgaze-eth-xgaze-resnet18) and
+[MPIIFaceGaze](https://huggingface.co/hysts/ptgaze-mpiifacegaze-resnet-simple)
+model cards before considering any other use.
 
 ## Build and run
 
@@ -70,7 +97,7 @@ Needs macOS 15 or later, Xcode 16 or later, and [XcodeGen](https://github.com/yo
 1. Debug view (done).
 2. Calibration and gaze dot (done).
 3. The cursor follows your gaze continuously, held still while you focus (done).
-4. Compare pupil models (done).
+4. Compare pupil and gaze models (done).
 5. Pause hotkey, multiple screens, and calibration that improves as you click.
 
 ## License

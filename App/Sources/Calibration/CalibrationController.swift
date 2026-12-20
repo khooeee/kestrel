@@ -48,6 +48,10 @@ final class CalibrationController {
     }
 
     func handle(_ frame: TrackingFrame) {
+        if let failure = frame.failure {
+            showMessage(failure)
+            return
+        }
         hasSeenFrame = true
         guard !isShowingOutcome else { return }
         let features = frame.features

@@ -18,6 +18,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hotKey: GlobalHotKey?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if !store.selected.installed {
+            store.selected = .vision
+            FollowPreference.isOn = false
+        }
         NSApp.mainMenu = MainMenu.make()
         statusMenu = StatusMenuController(actions: .init(
             calibrate: { [weak self] in self?.calibrate() },
