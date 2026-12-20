@@ -29,6 +29,12 @@ targets:
     sources:
       - path: App/Sources
         type: syncedFolder
+      - path: LICENSES/Apache-2.0.txt
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
     dependencies:
       - package: KestrelCore
         product: KestrelCore
@@ -51,7 +57,7 @@ targets:
     settings:
       base:
         ENABLE_HARDENED_RUNTIME: YES
-        # The app loads the iris model by hand, so skip Xcode's generated model class.
+        # The app loads models by hand, so skip Xcode's generated model class.
         COREML_CODEGEN_LANGUAGE: None
 
 schemes:

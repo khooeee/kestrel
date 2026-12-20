@@ -35,11 +35,14 @@ your gaze; you click with the trackpad as usual.
   that, Kestrel starts quietly in the menu bar. It shows the camera mirrored,
   like a mirror, with your face box in white, eye outlines in green and pupils
   in red.
-- **Model** switches between **Apple Vision** (the default) and **MediaPipe Iris**.
+- **Model** switches between **Apple Vision** (the default), **MediaPipe Iris** and **Intel**.
   Each remembers its own calibration and average check-dot error. Lower is better.
   Pick an uncalibrated model to start calibration. Follow Gaze stays off until
   you turn it back on. An existing Iris calibration is kept. Recalibrate to add
   a score if you see “Calibrated” in the menu.
+- Intel estimates gaze from both eyes and your head angle. It skips frames
+  when either eye is closed. The debug picture still shows Vision's landmarks.
+  Rebuild and verify the bundled model with `uv run tools/intel-model/convert.py`.
 - The readouts show frames per second, the selected model, head angle (yaw, pitch, roll) and,
   for each eye, where the pupil sits relative to the middle of the eye
   corners (in eye widths, across and up) and how open the eye is.
@@ -72,5 +75,5 @@ Needs macOS 15 or later, Xcode 16 or later, and [XcodeGen](https://github.com/yo
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The bundled iris model is Google's MediaPipe Iris,
-under the Apache License 2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT. See [LICENSE](LICENSE). The bundled MediaPipe Iris and Intel models use
+Apache 2.0. See [third-party notices](THIRD_PARTY_NOTICES.md).

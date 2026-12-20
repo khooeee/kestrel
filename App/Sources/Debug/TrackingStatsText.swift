@@ -9,7 +9,7 @@ enum TrackingStatsText {
         guard let face = frame.face else { return "\(rate)   No face found" }
         let pose = face.headPose
         return """
-        \(rate)   Face found   Pupils from \(frame.model.title)\(frame.features == nil ? " (no reading)" : "")
+        \(rate)   Face found   Model \(frame.model.title)\(frame.features == nil ? " (no reading)" : "")
         Head    yaw \(degrees(pose.yaw))   pitch \(degrees(pose.pitch))   roll \(degrees(pose.roll))
         Left    \(eye(face.leftEye))
         Right   \(eye(face.rightEye))
