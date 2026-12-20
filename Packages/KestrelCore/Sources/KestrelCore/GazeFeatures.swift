@@ -1,7 +1,7 @@
 import CoreGraphics
 
-/// The eye measurements calibration maps to a point on screen: the pupil
-/// offset averaged over both open eyes, in eye widths.
+/// The two measurements calibration maps to the screen. Depending on the model,
+/// they are average pupil offsets or components of a gaze direction.
 public struct GazeFeatures: Sendable, Equatable, Codable {
     /// Eyes less open than this are treated as mid-blink and ignored.
     public static let minimumOpenness = 0.1

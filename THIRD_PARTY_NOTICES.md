@@ -13,3 +13,13 @@ Copyright Google LLC. Licensed under the Apache License, Version 2.0; the full
 text is in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
 
 Source: https://github.com/google-ai-edge/mediapipe
+
+## Intel gaze-estimation-adas-0002
+
+[Open Model Zoo](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel/gaze-estimation-adas-0002),
+Copyright Intel Corporation. The [model manifest](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/gaze-estimation-adas-0002/model.yml)
+identifies the [Apache License, Version 2.0](LICENSES/Apache-2.0.txt).
+
+Kestrel converted the FP32 OpenVINO network to Core ML and combined its
+final singleton dimension removals into one reshape. The original inputs
+and gaze vector are preserved. See `tools/intel-model` for verification.

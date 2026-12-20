@@ -1,11 +1,12 @@
 /// The detector whose measurements are mapped to screen coordinates.
 public enum GazeModel: String, CaseIterable, Sendable {
-    case vision, iris
+    case vision, iris, intel
 
     public var title: String {
         switch self {
         case .vision: "Apple Vision"
         case .iris: "MediaPipe Iris"
+        case .intel: "Intel"
         }
     }
 
