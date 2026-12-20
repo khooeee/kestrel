@@ -1,0 +1,12 @@
+// Shared build settings. Personal values (signing team, bundle ID) go in
+// Local.xcconfig next to this file, which is not committed. See README.md.
+//
+// Without a team, builds are signed to run locally only. macOS then forgets
+// the camera permission after every rebuild, so set a team for daily use.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.Kestrel
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
