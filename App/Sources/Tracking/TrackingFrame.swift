@@ -10,6 +10,8 @@ struct TrackingFrame: @unchecked Sendable {
     let pixelBuffer: CVPixelBuffer
     /// The largest face in the frame, or nil when there is none.
     let face: FaceSnapshot?
+    let model: GazeModel
+    let features: GazeFeatures?
     /// Capture time in seconds.
     let time: TimeInterval
 

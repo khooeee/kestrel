@@ -45,7 +45,7 @@ final class GazeDotController {
 
     func handle(_ frame: TrackingFrame) {
         guard let view, let geometry, let model else { return }
-        guard let features = frame.face.flatMap(GazeFeatures.init(face:)) else {
+        guard let features = frame.features else {
             // Hold the dot through a blink; hide it once the eyes stay out of sight.
             if let lastSeen, frame.time - lastSeen <= Self.lostAfter { return }
             view.show(at: nil)

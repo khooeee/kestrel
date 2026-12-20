@@ -16,7 +16,7 @@ struct IrisModelOutputTests {
         let iris = [Float](repeating: 32, count: IrisModelOutput.irisCount)
         let eye = try #require(IrisModelOutput.eye(contour: contour, iris: iris, crop: crop))
         let order = eye.outline.map { $0.applying(crop.imageToCrop).x.rounded() }
-        #expect(order == [0, 1, 2, 3, 4, 5, 6, 7, 8, 14, 13, 12, 11, 10, 9])
+        #expect(order == [0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 14, 13, 12, 11, 10, 9])
     }
 
     @Test func irisCenterBecomesThePupil() throws {

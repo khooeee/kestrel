@@ -24,6 +24,15 @@ struct GazeFeaturesTests {
         )
     }
 
+    @Test func rejectsReadingsFromTheWrongSource() {
+        var sample = face(left: eye(), right: eye())
+        #expect(GazeModel.vision.features(from: sample) != nil)
+        #expect(GazeModel.iris.features(from: sample) == nil)
+        sample.pupilSource = .irisModel
+        #expect(GazeModel.vision.features(from: sample) == nil)
+        #expect(GazeModel.iris.features(from: sample) != nil)
+    }
+
     @Test func averagesBothEyes() {
         let features = GazeFeatures(face: face(left: eye(dx: 4), right: eye(dx: 8, dy: 4)))
         #expect(abs((features?.x ?? 0) - 0.15) < 1e-9)

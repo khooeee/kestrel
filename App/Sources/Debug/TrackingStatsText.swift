@@ -4,23 +4,16 @@ import KestrelCore
 /// The readouts under the debug picture: frame rate, which detector found the
 /// pupils, head angle, and where each pupil sits in its eye.
 enum TrackingStatsText {
-    static func make(face: FaceSnapshot?, fps: Double) -> String {
+    static func make(frame: TrackingFrame, fps: Double) -> String {
         let rate = "\(Int(fps.rounded())) fps"
-        guard let face else { return "\(rate)   No face found" }
+        guard let face = frame.face else { return "\(rate)   No face found" }
         let pose = face.headPose
         return """
-        \(rate)   Face found   Pupils from \(source(face.pupilSource))
+        \(rate)   Face found   Pupils from \(frame.model.title)\(frame.features == nil ? " (no reading)" : "")
         Head    yaw \(degrees(pose.yaw))   pitch \(degrees(pose.pitch))   roll \(degrees(pose.roll))
         Left    \(eye(face.leftEye))
         Right   \(eye(face.rightEye))
         """
-    }
-
-    private static func source(_ source: PupilSource) -> String {
-        switch source {
-        case .irisModel: "the iris model"
-        case .vision: "Apple Vision (iris model unavailable)"
-        }
     }
 
     private static func degrees(_ radians: Double?) -> String {
