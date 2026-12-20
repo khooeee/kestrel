@@ -1,0 +1,13 @@
+# Local configuration
+App/Config/Local.xcconfig
+
+# Xcode / SwiftPM
+*.xcodeproj
+xcuserdata/
+DerivedData/
+.build/
+build/
+.swiftpm/
+*.xcresult
+
+.DS_Store
