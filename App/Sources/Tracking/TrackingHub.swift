@@ -7,7 +7,7 @@ import Foundation
 @MainActor
 final class TrackingHub {
     enum Listener: Hashable {
-        case debugWindow, calibration, gazeDot
+        case debugWindow, calibration, gazeDot, cursor
     }
 
     /// Status text for the debug window, such as a camera that failed to open.
