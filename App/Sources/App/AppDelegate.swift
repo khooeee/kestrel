@@ -1,9 +1,12 @@
 import AppKit
+import KestrelCore
 
 /// Wires the menu bar icon, the camera, calibration, cursor follow, the gaze
 /// dot and the debug window together.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let store = CalibrationStore()
+    private var current: SavedCalibration? { store.load(for: store.selected) }
     private let hub = TrackingHub()
     private let debugWindow = DebugWindowController()
     private let gazeDot = GazeDotController()
@@ -21,10 +24,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             toggleFollow: { [weak self] in self?.toggleFollow() },
             toggleGazeDot: { [weak self] in self?.toggleGazeDot() },
             showDebugWindow: { [weak self] in self?.showDebugWindow() },
+            selectModel: { [weak self] model in self?.selectModel(model) },
             selectCamera: { [weak self] id in self?.selectCamera(id) },
             isFollowing: { [weak self] in self?.follower.isActive ?? false },
             isGazeDotVisible: { [weak self] in self?.gazeDot.isVisible ?? false },
-            isCalibrated: { CalibrationStore.load() != nil }
+            isCalibrated: { [weak self] in self?.current != nil }
         ))
         let shortcut = GlobalHotKey.followGaze
         hotKey = GlobalHotKey(keyCode: shortcut.keyCode, modifiers: shortcut.modifiers) { [weak self] in self?.toggleFollow() }
@@ -34,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         debugWindow.onClose = { [weak self] in self?.hub.remove(.debugWindow) }
 
-        if let saved = CalibrationStore.load() {
+        if let saved = current {
             if FollowPreference.isOn {
                 startFollowing(saved, askPermission: false)
             }
@@ -67,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             suspended = (gazeDot.isVisible, follower.isActive)
             hideGazeDot()
             stopFollowing()
-            let controller = CalibrationController(screen: screen, geometry: geometry) { [weak self] in self?.hub.cameraID }
+            let controller = CalibrationController(screen: screen, geometry: geometry, model: store.selected) { [weak self] in self?.hub.cameraID }
             controller.onFinish = { [weak self] saved in self?.finishCalibration(saved) }
             calibration = controller
             controller.begin()
@@ -79,9 +83,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hub.remove(.calibration)
         calibration = nil
         if let saved {
-            CalibrationStore.save(saved)
+            store.save(saved, for: store.selected)
         }
-        guard let current = CalibrationStore.load() else { return }
+        guard let current = current else { return }
         if saved != nil || suspended.gazeDot {
             showGazeDot(current)
         }
@@ -93,10 +97,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Follow Gaze
 
     private func toggleFollow() {
+        guard calibration == nil else { return }
         if follower.isActive {
             stopFollowing()
             FollowPreference.isOn = false
-        } else if let saved = CalibrationStore.load() {
+        } else if let saved = current {
             FollowPreference.isOn = startFollowing(saved, askPermission: true)
         } else {
             calibrate()
@@ -130,9 +135,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Gaze dot
 
     private func toggleGazeDot() {
+        guard calibration == nil else { return }
         if gazeDot.isVisible {
             hideGazeDot()
-        } else if let saved = CalibrationStore.load() {
+        } else if let saved = current {
             showGazeDot(saved)
         }
     }
@@ -151,7 +157,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hub.remove(.gazeDot)
     }
 
+    private func selectModel(_ model: GazeModel) {
+        guard calibration == nil else { return }
+        if model == store.selected {
+            if current == nil { calibrate() }
+            return
+        }
+        let wasVisible = gazeDot.isVisible
+        let wasFollowing = follower.isActive
+        hideGazeDot()
+        stopFollowing()
+        store.selected = model
+        hub.restart()
+        guard let current else {
+            FollowPreference.isOn = false
+            calibrate()
+            return
+        }
+        if wasVisible { showGazeDot(current) }
+        if wasFollowing { FollowPreference.isOn = startFollowing(current, askPermission: false) }
+    }
+
     private func selectCamera(_ id: String) {
+        guard calibration == nil else { return }
         CameraPreference.storedID = id
         hub.restart()
     }

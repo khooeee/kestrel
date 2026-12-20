@@ -1,4 +1,5 @@
 import AppKit
+import KestrelCore
 
 /// The eye icon in the menu bar and its menu. The icon fills in while the
 /// cursor follows your gaze.
@@ -10,6 +11,7 @@ final class StatusMenuController: NSObject, NSMenuItemValidation {
         var toggleFollow: () -> Void
         var toggleGazeDot: () -> Void
         var showDebugWindow: () -> Void
+        var selectModel: (GazeModel) -> Void
         var selectCamera: (String) -> Void
         var isFollowing: () -> Bool
         var isGazeDotVisible: () -> Bool
@@ -17,12 +19,14 @@ final class StatusMenuController: NSObject, NSMenuItemValidation {
     }
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let modelMenu = ModelMenu()
     private let cameraMenu = CameraMenu()
     private let actions: Actions
 
     init(actions: Actions) {
         self.actions = actions
         super.init()
+        modelMenu.onSelect = actions.selectModel
         cameraMenu.onSelect = actions.selectCamera
         setFollowing(false)
 
@@ -35,6 +39,7 @@ final class StatusMenuController: NSObject, NSMenuItemValidation {
         menu.addItem(withTitle: "Show Gaze Dot", action: #selector(toggleGazeDot), keyEquivalent: "").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Show Debug Window", action: #selector(showDebugWindow), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "Model", action: nil, keyEquivalent: "").submenu = modelMenu.menu
         let cameraItem = menu.addItem(withTitle: "Camera", action: nil, keyEquivalent: "")
         cameraItem.submenu = cameraMenu.menu
         menu.addItem(.separator())

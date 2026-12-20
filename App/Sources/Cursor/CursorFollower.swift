@@ -49,7 +49,7 @@ final class CursorFollower {
     }
 
     func handle(_ frame: TrackingFrame) {
-        guard isActive, let model, let features = frame.face.flatMap(GazeFeatures.init(face:)) else { return }
+        guard isActive, let model, let features = frame.features else { return }
         // Keep smoothing during pauses so the estimate is warm when gaze resumes.
         let smoothed = filter.filter(globalPoint(fromFraction: model.predict(features)), at: frame.time)
 

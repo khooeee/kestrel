@@ -37,7 +37,7 @@ point differs by more than a hundredth of a pixel.
   rotated so the corners are level, 2.3 eye widths across. The eye on the
   image's right is mirrored first, so both look like the image-left eye.
 - Outputs, in crop pixels with the origin top left: 71 eye and brow points
-  (the first 15 outline the eye: one lid 0–8 with the corners at 0 and 8, the
-  other lid 9–14) and 5 iris points, center first.
+  (the first 16 outline the eye: one lid 0–8 with the corners at 0 and 8, the
+  other lid 9–15) and 5 iris points, center first.
 
 KestrelCore's `EyeCrop`, `EyeCropSampler` and `IrisModelOutput` implement this.

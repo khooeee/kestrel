@@ -12,6 +12,7 @@ final class CalibrationController {
     private static let eyesLostHint = "Kestrel can't see your eyes. Check the camera and the lighting on your face."
     private static let resultKeys = "Press Return to save, R to try again, or Esc to cancel."
 
+    private let model: GazeModel
     private let window: OverlayWindow
     private let view: CalibrationView
     private let geometry: ScreenGeometry
@@ -23,7 +24,8 @@ final class CalibrationController {
     private var hasSeenFrame = false
 
     /// `cameraID` is read when saving, so the calibration records the camera it used.
-    init(screen: NSScreen, geometry: ScreenGeometry, cameraID: @escaping () -> String?) {
+    init(screen: NSScreen, geometry: ScreenGeometry, model: GazeModel, cameraID: @escaping () -> String?) {
+        self.model = model
         self.geometry = geometry
         self.cameraID = cameraID
         window = OverlayWindow(screen: screen, clickThrough: false)
@@ -48,7 +50,7 @@ final class CalibrationController {
     func handle(_ frame: TrackingFrame) {
         hasSeenFrame = true
         guard !isShowingOutcome else { return }
-        let features = frame.face.flatMap(GazeFeatures.init(face:))
+        let features = frame.features
         if features != nil || lastEyesTime == nil {
             lastEyesTime = frame.time
         }
@@ -75,7 +77,7 @@ final class CalibrationController {
         view.checks = result.checks.map {
             (geometry.localPoint(fromFraction: $0.target), geometry.localPoint(fromFraction: $0.estimate))
         }
-        view.message = "Average error: \(geometry.describeError(of: result))"
+        view.message = "\(model.title) · Average error \(geometry.describeError(of: result))"
         view.instructions = "Rings are the check dots; red dots are where Kestrel thought you looked.\n" + Self.resultKeys
     }
 
@@ -94,7 +96,10 @@ final class CalibrationController {
             view.instructions = nil
         case .save:
             guard let result else { return }
-            finish(with: SavedCalibration(version: SavedCalibration.currentVersion, model: result.model, displayID: geometry.displayID, cameraID: cameraID(), date: Date()))
+            finish(with: SavedCalibration(
+                model: result.model, displayID: geometry.displayID,
+                cameraID: cameraID(), averageError: geometry.describeError(of: result)
+            ))
         }
     }
 

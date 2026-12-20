@@ -34,7 +34,7 @@ final class DebugWindowController: NSWindowController, NSWindowDelegate {
 
     func show(_ frame: TrackingFrame) {
         preview.show(frame)
-        statsLabel.stringValue = TrackingStatsText.make(face: frame.face, fps: meter.record(frame.time))
+        statsLabel.stringValue = TrackingStatsText.make(frame: frame, fps: meter.record(frame.time))
     }
 
     func showMessage(_ message: String) {
